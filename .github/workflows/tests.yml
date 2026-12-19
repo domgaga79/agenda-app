@@ -1,0 +1,27 @@
+name: Agenda - testes
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      APP_ENV: testing
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, dom, fileinfo
+          coverage: none
+      - name: Preparar diretórios descartáveis
+        run: mkdir -p bootstrap/cache storage/framework/{cache/data,sessions,views,testing} storage/logs storage/app/{private,public,clinical-private}
+      - run: composer install --prefer-dist --no-interaction --no-progress
+      - name: Executar testes isolados
+        run: vendor/bin/phpunit

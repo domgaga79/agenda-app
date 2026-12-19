@@ -1,5 +1,8 @@
 # Bacuri Agenda — clientes e serviços (V2)
 
+[![Agenda - testes](https://github.com/domgaga79/agenda-app/actions/workflows/tests.yml/badge.svg)](https://github.com/domgaga79/agenda-app/actions/workflows/tests.yml)
+
+
 Base: ZIP agenda-codigo-20260925-195225 enviado da Softhost. As migrações existentes e a configuração do domínio foram preservadas. Este ZIP contém o código completo; dependências vendor não estão incluídas. A atualização usa as dependências já existentes, sem composer update.
 
 ## Novidades
@@ -87,3 +90,7 @@ As capturas abaixo mostram as principais telas da agenda. Os exemplos de cliente
     </td>
   </tr>
 </table>
+
+## Validação contínua
+
+O [workflow de testes](.github/workflows/tests.yml) instala as dependências do lock e executa a suíte PHPUnit com o bootstrap de testes existente, que exige SQLite em memória, sessões/cache em memória e mailer de teste. Não implanta a aplicação nem acessa dados de produção. Não substitui a homologação em MySQL/MariaDB ou a validação de frontend no navegador.
