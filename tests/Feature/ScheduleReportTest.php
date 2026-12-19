@@ -25,10 +25,10 @@ class ScheduleReportTest extends TestCase
     {
         return User::create(['company_id'=>($company??$this->company)->id,'name'=>'Usuário '.$role,'email'=>Str::uuid().'@example.test','password'=>'OnlyTest-2026','role'=>$role,'active'=>true]);
     }
-    private function appointment(string $start,string $status='scheduled',?User $dentist=null):Appointment
+    private function appointment(string $start,string $status='scheduled',?User $dentist=null,?User $creator=null):Appointment
     {
         $dentist??=$this->dentist;
-        return Appointment::create(['company_id'=>$dentist->company_id,'professional_id'=>$dentist->id,'created_by'=>$this->owner->id,'client_name'=>'Nome privado do paciente','client_phone'=>'75999991234','notes'=>'Observação privada','service'=>'Procedimento privado','starts_at'=>$start,'ends_at'=>Carbon::parse($start)->addMinutes(30),'status'=>$status]);
+        return Appointment::create(['company_id'=>$dentist->company_id,'professional_id'=>$dentist->id,'created_by'=>($creator??$this->owner)->id,'client_name'=>'Nome privado do paciente','client_phone'=>'75999991234','notes'=>'Observação privada','service'=>'Procedimento privado','starts_at'=>$start,'ends_at'=>Carbon::parse($start)->addMinutes(30),'status'=>$status]);
     }
     private function filters(array $changes=[]):array {return array_replace(['from'=>'2026-09-01','to'=>'2026-09-30'],$changes);}
     public function test_month_defaults_follow_clinic_timezone_and_exclude_next_midnight():void
@@ -51,7 +51,7 @@ class ScheduleReportTest extends TestCase
     public function test_tenant_and_professional_scope_on_page_and_export():void
     {
         $this->appointment('2026-09-01 10:00');$peer=$this->user('professional');$peer->update(['name'=>'Dentista restrito']);$this->appointment('2026-09-01 11:00','completed',$peer);
-        $company=Company::create(['name'=>'Clínica externa','slug'=>'reports-other']);$external=$this->user('professional',$company);$external->update(['name'=>'Dentista externo']);$this->appointment('2026-09-01 12:00','completed',$external);
+        $company=Company::create(['name'=>'Clínica externa','slug'=>'reports-other']);$external=$this->user('professional',$company);$external->update(['name'=>'Dentista externo']);$externalOwner=$this->user('owner',$company);$this->appointment('2026-09-01 12:00','completed',$external,$externalOwner);
         $this->get(route('reports.schedule',$this->filters()))->assertOk()->assertViewHas('report',fn($r)=>$r['total']===2)->assertDontSee('Dentista externo');
         foreach(['reports.schedule','reports.schedule.export'] as $route)$this->get(route($route,$this->filters(['professional_id'=>$external->id])))->assertNotFound();
         $this->flushSession();$this->actingAs($this->dentist);
