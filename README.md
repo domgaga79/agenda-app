@@ -1,5 +1,7 @@
 # Bacuri Agenda — clientes e serviços (V2)
 
+[Arquitetura e ambiente de homologação](docs/ARQUITETURA.md)
+
 [![Agenda - testes](https://github.com/domgaga79/agenda-app/actions/workflows/tests.yml/badge.svg)](https://github.com/domgaga79/agenda-app/actions/workflows/tests.yml)
 
 
