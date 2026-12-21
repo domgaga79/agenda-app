@@ -656,3 +656,15 @@
   .phone-shell{width:238px;transform:translateY(46px)}
   .bubble-link{margin-bottom:18px}
 }
+
+
+/* BACURI-SCROLLBAR-V2 */
+@media screen {
+    html { scrollbar-gutter: stable; }
+}
+@media screen {
+    @supports not (scrollbar-gutter: stable) {
+        html { overflow-y: scroll; }
+    }
+}
+

@@ -14,3 +14,15 @@
 .help-article h2{font-size:20px;letter-spacing:-.025em}.help-back{color:var(--brand,#365cf5);font-weight:500}.help-back:hover{text-decoration:underline}
 @media(max-width:700px){.help-article h2{font-size:19px}}
 @media print{.help-intro,.help-article{box-shadow:none}.help-intro .eyebrow,.help-intro p{color:#000}}
+
+
+/* BACURI-SCROLLBAR-V2 */
+@media screen {
+    html { scrollbar-gutter: stable; }
+}
+@media screen {
+    @supports not (scrollbar-gutter: stable) {
+        html { overflow-y: scroll; }
+    }
+}
+

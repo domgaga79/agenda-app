@@ -110,3 +110,19 @@
  .sidebar nav a{min-height:44px;padding:7px 10px}
  .sidebar-footer{margin-top:8px;padding-top:6px;gap:10px}
 }
+
+
+/* BACURI-SCROLLBAR-V2 */
+@media screen {
+    html { scrollbar-gutter: stable; }
+}
+@media screen {
+    @supports not (scrollbar-gutter: stable) {
+        html { overflow-y: scroll; }
+    }
+}
+
+@media screen {
+    .sidebar { scrollbar-gutter: stable; }
+}
+
