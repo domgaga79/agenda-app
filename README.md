@@ -4,6 +4,7 @@
 
 [![Agenda - testes](https://github.com/domgaga79/agenda-app/actions/workflows/tests.yml/badge.svg)](https://github.com/domgaga79/agenda-app/actions/workflows/tests.yml)
 
+[Acessar a Agenda](https://agenda.bacuridigital.com/) · O acesso exige uma conta cadastrada pela empresa.
 
 Base: ZIP agenda-codigo-20260925-195225 enviado da Softhost. As migrações existentes e a configuração do domínio foram preservadas. Este ZIP contém o código completo; dependências vendor não estão incluídas. A atualização usa as dependências já existentes, sem composer update.
 
