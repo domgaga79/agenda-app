@@ -97,3 +97,26 @@ As capturas abaixo mostram as principais telas da agenda. Os exemplos de cliente
 ## Validação contínua
 
 O [workflow de testes](.github/workflows/tests.yml) instala as dependências do lock e executa a suíte PHPUnit com o bootstrap de testes existente, que exige SQLite em memória, sessões/cache em memória e mailer de teste. Não implanta a aplicação nem acessa dados de produção. Não substitui a homologação em MySQL/MariaDB ou a validação de frontend no navegador.
+
+
+<!-- BACURI-COPYRIGHT-BEGIN -->
+
+## Direitos autorais e licenciamento
+
+**Copyright (c) 2026 Bacuri Digital - Iuri Abreu Garcia.**
+
+Todos os direitos reservados sobre o codigo
+proprietario de titularidade de seus autores.
+
+O uso comercial do codigo proprietario depende
+de autorizacao expressa ou licenciamento.
+
+Consulte [Direitos autorais](COPYRIGHT.md).
+
+Licencas de terceiros e direitos anteriormente
+concedidos permanecem respeitados.
+
+**Contratacao e demonstracoes:**
+https://bacuridigital.com
+
+<!-- BACURI-COPYRIGHT-END -->
